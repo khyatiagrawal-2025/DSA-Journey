@@ -5,6 +5,7 @@
  *     struct ListNode *next;
  * };
  */
+
 struct ListNode* mergeTwoLists(struct ListNode* list1, struct ListNode* list2) {
 
     if (list1 == NULL)
