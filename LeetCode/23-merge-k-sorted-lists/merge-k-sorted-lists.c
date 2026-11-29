@@ -1,10 +1,3 @@
-/**
- * Definition for singly-linked list.
- * struct ListNode {
- *     int val;
- *     struct ListNode *next;
- * };
- */
 
 struct ListNode* mergeTwoLists(struct ListNode* list1, struct ListNode* list2) {
 
@@ -23,6 +16,7 @@ struct ListNode* mergeTwoLists(struct ListNode* list1, struct ListNode* list2) {
         return list2;
     }
 }
+
 
 struct ListNode* mergeKLists(struct ListNode** lists, int listsSize) {
 
