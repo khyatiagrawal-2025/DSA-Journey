@@ -1,50 +1,1004 @@
-Stack --> Linear Data Structure Logical View
 
-|        |      malloc(sizeof(int))
-|        |
-|        |
-|________|
+STACK
+======================================================================
+
+Stack --> Linear Data Structure
+
+A Stack is a linear data structure which follows the
+Last In First Out (LIFO) principle.
+
+Logical View:
+
+    |        |
+    |   40   | <-- TOP
+    |   30   |
+    |   20   |
+    |   10   |
+    |________|
+
 Last In First Out (LIFO)
 
-Operation --------------------------------------------------------------------------------------------------------------
-1. Push -> insertion (Add)
-2. Pop -> deletion (remove)
-3. isSize -> element present/capacity
-4. peek -> top element of stack
-5. isEmpty -> isEmpty or not
+The element inserted last will be removed first.
+
+Insertion and deletion take place at the same end (TOP).
+
+Example --> Stack of plates, Stack of books, Tower of Hanoi.
+
+Initially --> top = -1
 
 
-pop() stack underflow
+# Memory Allocation --------------------------------------------------
+
+1. Static Memory Allocation
+
+   int arr[100];
+
+2. Dynamic Memory Allocation
+
+   int *arr = malloc(size * sizeof(int));
+
+   malloc(sizeof(int)) --> Allocates memory for one integer.
+
+   malloc(size * sizeof(int)) --> Allocates memory for size integers.
+
+   Header File --> <stdlib.h>
+
+   free(arr) --> Releases dynamically allocated memory.
+
+   Always check whether malloc() returns NULL before using memory.
 
 
-example --> tower of phenoyl
+# Operations ---------------------------------------------------------
 
-merge sort & quick sort --> Recursion
+1. Push    --> Insertion (Add)
+2. Pop     --> Deletion (Remove)
+3. isSize  --> Number of elements present
+4. Peek    --> Top element of stack
+5. isEmpty --> Checks whether stack is empty
+6. isFull  --> Checks whether stack is full
+7. Display --> Displays all elements of stack
 
-Operand         Operator
-  a                 +
-  4                 -
-  9                 *
-  Z                 \
-
-# Applications -----------------------------------------------------------------------------------
-1. Prefix --> starting
-2. Postfix --> ab+
-3. Infix -->  in between
-4. Evaluate to Postfix
-5. Infix to Postfix
-6. Infix to Prefix
-7. Tower of hanoi
-8. Prefix Sum
-9. Postfix Sum
+Size     --> Number of elements currently present.
+Capacity --> Maximum number of elements that can be stored.
 
 
-↑  -->> Right to left solve
+# Important Conditions -----------------------------------------------
 
-/ -----
-%     |
-*     |=====>> Left to right
-+     |
-- ____|
+Initially       --> top = -1
+Empty Stack     --> top == -1
+Full Stack      --> top == size - 1
+No. of Elements --> top + 1
 
-(), {}, [] --> Right to left
+push() on full stack  --> Stack Overflow
+pop() on empty stack  --> Stack Underflow
+peek() on empty stack --> Invalid operation
+
+
+# Stack Implementation using Array -----------------------------------
+
+#include <stdio.h>
+#include <stdlib.h>
+#include <stdbool.h>
+
+int top = -1;
+int size;
+int arr[100];
+
+
+1. Push --> Insertion
+
+void push(int x) {
+    if (top == size - 1) {
+        printf("Stack Overflow\n");
+        return;
+    }
+
+    top++;
+    arr[top] = x;
+}
+
+TC --> O(1)
+
+
+2. Pop --> Deletion
+
+int pop() {
+    if (top == -1) {
+        printf("Stack Underflow\n");
+        return -1;
+    }
+
+    int val = arr[top];
+    top--;
+
+    return val;
+}
+
+TC --> O(1)
+
+
+3. isSize --> Number of Elements
+
+int isSize() {
+    return top + 1;
+}
+
+TC --> O(1)
+
+
+4. Peek --> Top Element
+
+int peek() {
+    if (top == -1) {
+        printf("Stack Empty\n");
+        return -1;
+    }
+
+    return arr[top];
+}
+
+TC --> O(1)
+
+
+5. isEmpty --> Empty or Not
+
+bool isEmpty() {
+    if (top == -1) {
+        return true;
+    }
+
+    return false;
+}
+
+TC --> O(1)
+
+
+6. isFull --> Full or Not
+
+bool isFull() {
+    return top == size - 1;
+}
+
+TC --> O(1)
+
+
+7. Display --> Print Stack Elements
+
+void display() {
+    for (int i = top; i >= 0; i--) {
+        printf("%d ", arr[i]);
+    }
+
+    printf("\n");
+}
+
+TC --> O(N)
+
+
+# Main Function ------------------------------------------------------
+
+int main() {
+    int x;
+
+    printf("Enter capacity: ");
+    scanf("%d", &size);
+
+    if (size < 1 || size > 100) {
+        printf("Invalid capacity\n");
+        return 1;
+    }
+
+    printf("Enter elements: ");
+
+    for (int i = 0; i < size; i++) {
+        scanf("%d", &x);
+        push(x);
+    }
+
+    printf("Stack Elements: ");
+    display();
+
+    printf("Deleted Element: %d\n", pop());
+    printf("Size: %d\n", isSize());
+
+    if (!isEmpty()) {
+        printf("Top Element: %d\n", peek());
+    }
+
+    printf("Updated Stack: ");
+    display();
+
+    return 0;
+}
+
+Note:
+Combine the above declarations, functions and main()
+to create a complete C program.
+
+Here, -1 is used as an error value in pop() and peek().
+If -1 is a valid stack element, check isEmpty() first.
+
+
+# Dry Run ------------------------------------------------------------
+
+Initially:
+
+Stack --> []
+top = -1
+
+push(10)
+
+Stack --> [10]
+top = 0
+
+push(20)
+
+Stack --> [10, 20]
+top = 1
+
+push(30)
+
+Stack --> [10, 20, 30]
+top = 2
+
+pop()
+
+Stack --> [10, 20]
+top = 1
+Deleted Element --> 30
+
+peek()
+
+Output --> 20
+
+isSize()
+
+top + 1 = 1 + 1 = 2
+
+isEmpty()
+
+Output --> false
+
+
+# Time Complexity ----------------------------------------------------
+
+TC --> Time Complexity
+SC --> Space Complexity
+
+Operation       Best Case    Average Case    Worst Case
+----------------------------------------------------------------------
+Push              O(1)           O(1)           O(1)
+Pop               O(1)           O(1)           O(1)
+Peek              O(1)           O(1)           O(1)
+isSize            O(1)           O(1)           O(1)
+isEmpty           O(1)           O(1)           O(1)
+isFull            O(1)           O(1)           O(1)
+Searching         O(1)           O(N)           O(N)
+Traversal         O(N)           O(N)           O(N)
+----------------------------------------------------------------------
+
+Space Complexity --> O(C)
+
+N --> Number of elements present.
+C --> Allocated capacity of stack.
+
+The above complexities are for a fixed-capacity array.
+
+O(1) < O(log N) < O(N) < O(N log N) < O(N^2)
+
+
+# Types of Stack Implementation --------------------------------------
+
+1. Stack using Array
+
+   --> Fixed capacity.
+   --> Uses an index called top.
+   --> Easy to implement.
+   --> May cause overflow when capacity is reached.
+
+2. Stack using Linked List
+
+   --> Dynamic size.
+   --> Uses nodes and pointers.
+   --> Insertion and deletion at the head.
+   --> Can grow until available memory is exhausted.
+
+3. Stack using Queue
+
+   --> Stack operations can be implemented using queues.
+   --> One or two queues can be used.
+   --> Follows LIFO even though queue follows FIFO.
+
+
+# Operand and Operator -----------------------------------------------
+
+Operand                     Operator
+
+   a                           +
+   4                           -
+   9                           *
+   Z                           /
+                               %
+                               ^
+
+Operand --> Value or variable on which an operation is performed.
+
+Operator --> Symbol used to perform an operation.
+
+Example --> A + B
+
+A and B --> Operands
++       --> Operator
+
+
+# Expression Notations -----------------------------------------------
+
+1. Prefix --> Operator at starting (before operands)
+
+   Example --> +AB
+
+2. Postfix --> Operator at ending (after operands)
+
+   Example --> AB+
+
+3. Infix --> Operator in between operands
+
+   Example --> A+B
+
+
+Infix                Prefix               Postfix
+----------------------------------------------------------------------
+
+A+B                  +AB                  AB+
+A-B                  -AB                  AB-
+A*B                  *AB                  AB*
+A/B                  /AB                  AB/
+A+B*C                +A*BC                ABC*+
+(A+B)*C              *+ABC                AB+C*
+A+B-C                -+ABC                AB+C-
+A*(B+C)              *A+BC                ABC+*
+A+B*C-D              -+A*BCD              ABC*+D-
+
+
+# Operator Precedence and Associativity -------------------------------
+
+Precedence --> Determines which operator has higher priority.
+
+Associativity --> Determines grouping when operators have
+                  the same precedence.
+
+
+Priority         Operator         Associativity
+----------------------------------------------------------------------
+
+Highest          ()               Grouping
+                 ^                Right to Left
+                 *, /, %          Left to Right
+Lowest           +, -             Left to Right
+
+
+() > ^ > (*, /, %) > (+, -)
+
+
+^  -----------> Right to Left
+
+/  -----
+%      |
+*      |------> Left to Right
++      |
+-  -----
+
+
+Example 1:
+
+2 ^ 3 ^ 2
+
+Right to Left
+
+= 2 ^ (3 ^ 2)
+= 2 ^ 9
+= 512
+
+
+Example 2:
+
+20 / 5 * 2
+
+Left to Right
+
+= (20 / 5) * 2
+= 4 * 2
+= 8
+
+
+Example 3:
+
+2 + 3 * 4
+
+Multiplication has higher precedence.
+
+= 2 + 12
+= 14
+
+
+Note:
+
+^ represents exponentiation in mathematical expression
+conversion problems.
+
+In C programming:
+
+^ --> Bitwise XOR Operator
+
+pow() --> Used for exponentiation.
+
+Header File --> <math.h>
+
+(), {}, [] --> Used in bracket matching problems.
+
+Brackets do not have left-to-right or right-to-left
+associativity.
+
+The above precedence table is for mathematical expressions,
+not the complete C operator precedence table.
+
+
+# Expression Conversion ----------------------------------------------
+
+1. Infix to Postfix
+2. Infix to Prefix
+3. Prefix to Infix
+4. Postfix to Infix
+5. Prefix to Postfix
+6. Postfix to Prefix
+7. Evaluation of Postfix
+8. Evaluation of Prefix
+
+
+# Infix to Postfix ---------------------------------------------------
+
+Scanning Direction --> Left to Right
+
+Rules:
+
+1. If operand is found, add it to output.
+2. If '(' is found, push it into stack.
+3. If ')' is found, pop until '(' is found.
+   Remove '(' without adding it to output.
+4. If operator is found, compare its precedence
+   with the operator present at the top of stack.
+5. Pop operators having higher precedence.
+6. For equal precedence:
+   - Left associative --> Pop existing operator.
+   - Right associative --> Do not pop existing operator.
+7. Push the current operator into stack.
+8. Pop remaining operators after scanning the expression.
+
+Example:
+
+Infix --> A+B*C
+
+Symbol          Stack          Output
+--------------------------------------
+A               []             A
++               [+]            A
+B               [+]            AB
+*               [+, *]         AB
+C               [+, *]         ABC
+End             []             ABC*+
+
+Postfix --> ABC*+
+
+TC --> O(N)
+SC --> O(N)
+
+
+# Infix to Prefix ----------------------------------------------------
+
+Steps:
+
+1. Reverse the infix expression.
+2. Replace '(' with ')' and ')' with '('.
+3. Convert the modified expression into postfix.
+4. Reverse the postfix expression.
+
+Important:
+
+During step 3, reverse the equal-precedence associativity
+rules used in normal infix to postfix conversion.
+
+Example:
+
+Infix    --> (A+B)*C
+Reverse  --> C*)B+A(
+Swap     --> C*(B+A)
+Postfix  --> CBA+*
+Reverse  --> *+ABC
+
+Prefix --> *+ABC
+
+TC --> O(N)
+SC --> O(N)
+
+For multi-digit numbers, reverse tokens instead of
+individual characters.
+
+
+# Evaluation of Postfix ----------------------------------------------
+
+Scanning Direction --> Left to Right
+
+Rules:
+
+1. If operand is found, push it into stack.
+2. If operator is found, pop two operands.
+3. Perform the operation.
+4. Push the result into stack.
+5. Final element of stack is the answer.
+
+Operand Order:
+
+b = pop();
+a = pop();
+
+result = a operator b;
+
+Example:
+
+Postfix --> 23+4*
+
+Symbol          Operation          Stack
+------------------------------------------------
+2               push(2)            [2]
+3               push(3)            [2, 3]
++               2 + 3              [5]
+4               push(4)            [5, 4]
+*               5 * 4              [20]
+
+Answer --> 20
+
+TC --> O(N)
+SC --> O(N)
+
+
+# Evaluation of Prefix -----------------------------------------------
+
+Scanning Direction --> Right to Left
+
+Rules:
+
+1. If operand is found, push it into stack.
+2. If operator is found, pop two operands.
+3. Perform the operation.
+4. Push the result into stack.
+
+Operand Order:
+
+a = pop();
+b = pop();
+
+result = a operator b;
+
+Example:
+
+Prefix --> *+234
+
+Symbol          Operation          Stack
+------------------------------------------------
+4               push(4)            [4]
+3               push(3)            [4, 3]
+2               push(2)            [4, 3, 2]
++               2 + 3              [4, 5]
+*               5 * 4              [20]
+
+Answer --> 20
+
+TC --> O(N)
+SC --> O(N)
+
+Note:
+The above examples use single-digit operands.
+Multi-digit operands should be separated into tokens.
+
+
+# Balanced Parentheses ------------------------------------------------
+
+Brackets --> (), {}, []
+
+Scanning Direction --> Left to Right
+
+Opening Brackets --> Push into stack.
+Closing Brackets --> Match with top element and pop.
+
+Rules:
+
+1. Push every opening bracket.
+2. If closing bracket is found, check the stack.
+3. If stack is empty, expression is invalid.
+4. If brackets do not match, expression is invalid.
+5. If brackets match, pop the opening bracket.
+6. At the end, stack must be empty.
+
+Examples:
+
+()       --> Valid
+{[()]}   --> Valid
+([{}])   --> Valid
+([)]     --> Invalid
+((()     --> Invalid
+
+TC --> O(N)
+SC --> O(N)
+
+LeetCode --> 20. Valid Parentheses
+
+
+# Stack and Recursion ------------------------------------------------
+
+Recursion --> A programming technique in which a function
+calls itself until a specific base condition is met.
+
+Recursion internally uses the Call Stack.
+
+Function Call   --> Push stack frame.
+Function Return --> Pop stack frame.
+
+Example:
+
+factorial(3)
+    factorial(2)
+        factorial(1)
+
+Call Stack:
+
+    | factorial(1) | <-- TOP
+    | factorial(2) |
+    | factorial(3) |
+    |______________|
+
+Returning Order:
+
+factorial(1) --> factorial(2) --> factorial(3)
+
+This follows the LIFO principle.
+
+Applications:
+
+1. Tower of Hanoi
+2. Merge Sort
+3. Quick Sort
+4. Factorial
+5. Fibonacci
+6. Binary Search
+7. Backtracking
+8. Tree Traversal
+
+Merge Sort & Quick Sort --> Recursion
+Merge Sort & Quick Sort --> Divide and Conquer
+
+Excessive recursion depth may cause call stack overflow.
+
+
+# Tower of Hanoi -----------------------------------------------------
+
+Tower of Hanoi is a mathematical problem consisting
+of three rods and N disks of different sizes.
+
+Rules:
+
+1. Move only one disk at a time.
+2. Only the topmost disk can be moved.
+3. A larger disk cannot be placed on a smaller disk.
+
+Minimum Number of Moves --> 2^N - 1
+
+For N = 3:
+
+Minimum Moves --> 2^3 - 1 = 7
+
+TC --> O(2^N)
+SC --> O(N)
+
+Tower of Hanoi is commonly solved using recursion
+and demonstrates stack-like behavior.
+
+
+# Monotonic Stack ----------------------------------------------------
+
+A Monotonic Stack is a stack that maintains its elements
+in increasing or decreasing order.
+
+Types:
+
+1. Monotonic Increasing Stack
+
+   Bottom --> [10, 20, 30, 40] <-- Top
+
+2. Monotonic Decreasing Stack
+
+   Bottom --> [40, 30, 20, 10] <-- Top
+
+Equal elements may or may not be allowed depending
+on the problem.
+
+Applications:
+
+1. Next Greater Element (NGE)
+2. Next Smaller Element (NSE)
+3. Previous Greater Element (PGE)
+4. Previous Smaller Element (PSE)
+5. Daily Temperatures
+6. Stock Span Problem
+7. Largest Rectangle in Histogram
+8. Trapping Rain Water
+
+TC --> O(N)
+SC --> O(N)
+
+Why O(N)?
+
+Every element is pushed at most once and popped
+at most once.
+
+
+# Next Greater Element (NGE) -----------------------------------------
+
+Find the first greater element present on the right
+side of each element.
+
+Example:
+
+Array --> [4, 5, 2, 10, 8]
+
+NGE   --> [5, 10, 10, -1, -1]
+
+-1 --> No greater element exists on the right.
+
+Brute Force Approach --> O(N^2)
+Monotonic Stack      --> O(N)
+
+
+# Next Smaller Element (NSE) -----------------------------------------
+
+Find the first smaller element present on the right
+side of each element.
+
+Example:
+
+Array --> [4, 5, 2, 10, 8]
+
+NSE   --> [2, 2, -1, 8, -1]
+
+Brute Force Approach --> O(N^2)
+Monotonic Stack      --> O(N)
+
+
+# Prefix Sum and Suffix Sum -------------------------------------------
+
+Prefix Sum --> Cumulative sum from left to right.
+
+Array      --> [1, 2, 3, 4, 5]
+Prefix Sum --> [1, 3, 6, 10, 15]
+
+Formula:
+
+prefix[0] = arr[0];
+
+prefix[i] = prefix[i - 1] + arr[i];
+
+
+Suffix Sum (sometimes called Postfix Sum)
+
+--> Cumulative sum from right to left.
+
+Array      --> [1, 2, 3, 4, 5]
+Suffix Sum --> [15, 14, 12, 9, 5]
+
+Formula:
+
+suffix[n - 1] = arr[n - 1];
+
+suffix[i] = suffix[i + 1] + arr[i];
+
+
+TC --> O(N)
+SC --> O(N) when storing a separate result array.
+
+Note:
+Prefix Sum and Suffix Sum are array techniques.
+They do not necessarily require a stack.
+
+Prefix Sum is different from Prefix Expression.
+Suffix Sum is different from Postfix Expression.
+
+
+# Applications -------------------------------------------------------
+
+1. Prefix Expression
+2. Postfix Expression
+3. Infix Expression
+4. Evaluation of Postfix
+5. Evaluation of Prefix
+6. Infix to Postfix
+7. Infix to Prefix
+8. Tower of Hanoi
+9. Recursion
+10. Function Calls
+11. Balanced Parentheses
+12. Undo and Redo Operations
+13. Browser History
+14. Depth First Search (DFS)
+15. Backtracking
+16. String Reversal
+17. Next Greater Element
+18. Next Smaller Element
+19. Stock Span Problem
+20. Monotonic Stack
+21. Syntax Parsing
+22. Memory Management (Call Stack)
+
+
+# Stack vs Queue -----------------------------------------------------
+
+Stack                         Queue
+----------------------------------------------------------------------
+
+LIFO                          FIFO
+
+Last In First Out             First In First Out
+
+Push                          Enqueue
+
+Pop                           Dequeue
+
+TOP                           FRONT and REAR
+
+Insertion and deletion        Insertion at rear and
+at same end.                  deletion at front.
+
+Used in DFS                   Used in BFS
+
+Stack of plates               Ticket counter line
+
+
+# Advantages ---------------------------------------------------------
+
+1. Easy to implement.
+2. Insertion and deletion take O(1) time.
+3. Useful for reversing data.
+4. Helps in recursion and backtracking.
+5. Efficient for expression evaluation.
+6. Useful in memory management and function calls.
+
+
+# Disadvantages ------------------------------------------------------
+
+1. Fixed capacity in static array implementation.
+2. Stack overflow and underflow may occur.
+3. Searching takes O(N) time in worst case.
+4. Only top element is directly accessible through
+   standard stack operations.
+5. Excessive recursive calls may consume stack memory.
+
+
+# Common Mistakes ----------------------------------------------------
+
+1. Forgetting to initialize top = -1.
+
+2. Using top == size instead of top == size - 1
+   for checking overflow.
+
+3. Performing pop() without checking underflow.
+
+4. Confusing size with capacity.
+
+5. Incrementing or decrementing top incorrectly.
+
+6. Using incorrect operand order during expression
+   evaluation.
+
+7. Confusing prefix expression with prefix sum.
+
+8. Confusing mathematical exponentiation with
+   the XOR operator in C.
+
+9. Forgetting to check malloc() for NULL.
+
+10. Forgetting to release dynamically allocated memory.
+
+
+# Important Points to Remember ---------------------------------------
+
+Stack                 --> LIFO
+Queue                 --> FIFO
+Push                  --> Insertion
+Pop                   --> Deletion
+Peek                  --> Top Element
+Initially             --> top = -1
+Empty Condition       --> top == -1
+Full Condition        --> top == size - 1
+Number of Elements    --> top + 1
+Push Complexity       --> O(1)
+Pop Complexity        --> O(1)
+Peek Complexity       --> O(1)
+Searching Complexity  --> O(N) in worst case
+Prefix Evaluation     --> Right to Left
+Postfix Evaluation    --> Left to Right
+Infix to Postfix      --> Left to Right
+Balanced Parentheses  --> Left to Right
+Exponent Associativity--> Right to Left
+DFS                   --> Stack / Recursion
+BFS                   --> Queue
+Recursion             --> Call Stack
+Monotonic Stack       --> O(N) for typical traversal
+Tower of Hanoi        --> 2^N - 1 moves
+
+
+# Practice Questions -------------------------------------------------
+
+[ ] Implement Stack using Array
+[ ] Implement Stack using Dynamic Memory Allocation
+[ ] Implement Stack using Linked List
+[ ] Implement Stack using Queue
+[ ] Implement Queue using Stack
+[ ] Reverse a String using Stack
+[ ] Reverse a Stack using Recursion
+[ ] Sort a Stack using Recursion
+[ ] Insert an Element at Bottom of Stack
+[ ] Balanced Parentheses
+[ ] Infix to Postfix Conversion
+[ ] Infix to Prefix Conversion
+[ ] Postfix Expression Evaluation
+[ ] Prefix Expression Evaluation
+[ ] Tower of Hanoi
+[ ] Next Greater Element
+[ ] Next Smaller Element
+[ ] Previous Greater Element
+[ ] Previous Smaller Element
+[ ] Stock Span Problem
+[ ] Implement Two Stacks in One Array
+[ ] Largest Rectangle in Histogram
+[ ] Trapping Rain Water
+
+
+# LeetCode Practice Questions -----------------------------------------
+
+EASY:
+
+20.   Valid Parentheses
+225.  Implement Stack using Queues
+232.  Implement Queue using Stacks
+496.  Next Greater Element I
+682.  Baseball Game
+844.  Backspace String Compare
+1047. Remove All Adjacent Duplicates in String
+1544. Make The String Great
+1598. Crawler Log Folder
+
+
+MEDIUM:
+
+71.   Simplify Path
+150.  Evaluate Reverse Polish Notation
+155.  Min Stack
+394.  Decode String
+402.  Remove K Digits
+503.  Next Greater Element II
+735.  Asteroid Collision
+739.  Daily Temperatures
+901.  Online Stock Span
+946.  Validate Stack Sequences
+1249. Minimum Remove to Make Valid Parentheses
+
+
+HARD:
+
+42.   Trapping Rain Water
+84.   Largest Rectangle in Histogram
+85.   Maximal Rectangle
+224.  Basic Calculator
+
+
+======================================================================
+                         END OF STACK NOTES
+======================================================================
