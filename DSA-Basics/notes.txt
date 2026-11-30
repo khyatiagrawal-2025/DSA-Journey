@@ -1,11 +1,489 @@
-Time Complexity -->
+DSA BASICS - MASTER REVISION NOTES
+======================================================================
 
-TC --> Best Case --> O(1)
-TC --> Average Case --> O(N)
-TC --> Worst Case --> O(N)
+# 1. Fundamentals ----------------------------------------------------
 
-O(N) > O(logN)
+DSA --> Data Structures and Algorithms
+Data Structure --> A way of organizing and storing data.
+Algorithm --> A finite sequence of steps to solve a problem.
 
-binary search mein divide and conqure theorem use hota hai !!
+Linear Data Structures --> Array, Linked List, Stack, Queue
+Non-linear Data Structures --> Tree, Graph
+ADT --> Abstract Data Type: defines operations, not implementation.
 
-O(log2N)
+# 2. Time and Space Complexity ---------------------------------------
+
+TC --> Time Complexity: growth of operations as input size increases.
+SC --> Space Complexity: growth of memory required by an algorithm.
+Auxiliary Space --> Extra memory excluding input storage.
+Recursion stack is included in auxiliary space.
+Throughout these notes SC means auxiliary space unless stated otherwise.
+Output storage is excluded unless explicitly mentioned.
+
+N --> Number of elements; M --> Second input size
+V --> Vertices; E --> Edges; H --> Tree height
+K --> Range of keys or problem-specific parameter
+
+Best Case --> Minimum work for inputs of size N.
+Average Case --> Expected work under an assumed input distribution.
+Worst Case --> Maximum work for inputs of size N.
+
+Big O --> Asymptotic upper bound
+Omega --> Asymptotic lower bound
+Theta --> Asymptotically tight bound
+Big O is not inherently the worst case; it can bound any case.
+
+Growth order (for sufficiently large N):
+O(1) < O(log N) < O(sqrt N) < O(N) < O(N log N)
+     < O(N^2) < O(N^3) < O(2^N) < O(N!)
+
+O(log2 N) = O(log N) when 2 denotes the logarithm base.
+Ignore constant factors and lower-order terms.
+O(3N + 5) --> O(N)
+O(N^2 + N) --> O(N^2)
+Sequential independent loops --> Add complexities.
+Nested independent loops --> Multiply complexities.
+
+Code pattern                          TC
+------------------------------------------------------------
+Single statement                      O(1)
+for(i=0; i<n; i++)                    O(N)
+for(i=1; i<n; i*=2)                   O(log N)
+for(i=n; i>0; i/=2)                   O(log N)
+Two consecutive N loops               O(N)
+Two nested N loops                    O(N^2)
+Three nested N loops                  O(N^3)
+Inner loop j=0 to i-1                 O(N^2)
+Nested N and M loops                  O(N*M)
+N loop containing log N loop          O(N log N)
+
+Memory pattern                        SC
+------------------------------------------------------------
+Fixed number of variables             O(1)
+Extra array of N elements             O(N)
+Extra N x M matrix                    O(N*M)
+Recursion depth N, constant frame     O(N)
+Recursion depth log N, constant frame O(log N)
+
+# 3. C Programming Basics --------------------------------------------
+
+int, char, float, double --> Basic data types
+sizeof(type) --> Size in bytes (implementation dependent)
+&x --> Address of x; *p --> Value pointed to by p
+NULL --> Null pointer
+
+malloc(n * sizeof(int)) --> Allocate memory, uninitialized.
+calloc(n, sizeof(int)) --> Allocate zero-initialized bytes.
+realloc(ptr, new_size) --> Resize allocation; may move it.
+free(ptr) --> Release allocated memory.
+Check allocation failures; avoid memory leaks and invalid accesses.
+
+Function --> Reusable block of code.
+C passes arguments by value; pointers allow modifying caller objects.
+Array parameters generally decay to pointers.
+Structure --> Groups different data types using struct.
+Union --> Members share storage.
+C has no built-in classes or OOP inheritance.
+OOP (Java/C++) --> Encapsulation, Abstraction, Inheritance, Polymorphism.
+
+# 4. Arrays ----------------------------------------------------------
+
+Array --> Contiguous collection of elements of the same type.
+Index starts at 0; last index = N-1.
+
+Operation                              TC        SC
+Access by index                        O(1)      O(1)
+Update by index                        O(1)      O(1)
+Traversal                              O(N)      O(1)
+Search unsorted (worst)                O(N)      O(1)
+Insert at beginning/middle (worst)     O(N)      O(1)
+Delete at beginning/middle (worst)     O(N)      O(1)
+Append with available capacity         O(1)      O(1)
+Dynamic array append (amortized)       O(1)      O(1)*
+* A resize can take O(N) time and O(N) temporary space.
+Array storage itself --> O(N).
+
+Common problems (standard efficient approaches):
+Find min/max, sum, count               O(N)      O(1)
+Reverse array in place                O(N)      O(1)
+Second largest distinct               O(N)      O(1)
+Move zeros in place                    O(N)      O(1)
+Rotate array using reversal            O(N)      O(1)
+Merge sorted arrays into output        O(N+M)    O(1)*
+Two Sum using hash table (expected)   O(N)      O(N)
+Two Sum sorted (two pointers)          O(N)      O(1)
+3Sum using sorting + two pointers     O(N^2)    depends on sort
+Maximum subarray (Kadane)              O(N)      O(1)
+Majority element (Boyer-Moore)         O(N)      O(1)
+Missing number (XOR)                   O(N)      O(1)
+Best time to buy/sell stock once       O(N)      O(1)
+* Merged output requires O(N+M) storage.
+Boyer-Moore requires verification if majority is not guaranteed.
+
+# 5. Searching -------------------------------------------------------
+
+Linear Search --> Check elements one by one; sorted data not required.
+Binary Search --> Repeatedly halve a sorted search interval.
+Binary search uses a divide-and-conquer style of reduction
+(also classified more precisely as decrease-and-conquer).
+
+Algorithm          Best TC    Average TC    Worst TC    SC
+Linear Search      O(1)       O(N)          O(N)        O(1)
+Binary iterative   O(1)       O(log N)      O(log N)    O(1)
+Binary recursive   O(1)       O(log N)      O(log N)    O(log N)
+
+mid = low + (high - low) / 2;
+If arr[mid] == target --> Found
+If arr[mid] < target  --> low = mid + 1
+Else                  --> high = mid - 1
+
+First/last occurrence                 O(log N)  O(1)
+Lower/upper bound                     O(log N)  O(1)
+Search rotated sorted array (unique)  O(log N)  O(1)
+With duplicates worst case may become O(N).
+Integer square root (binary search)   O(log N)  O(1)
+Binary search on answer --> O(log R * cost of feasibility check)
+R = size of integer answer search range.
+
+# 6. Sorting ---------------------------------------------------------
+
+Sorting --> Arrange elements in ascending or descending order.
+Stable --> Equal keys retain their original relative order.
+In-place --> Uses constant extra array storage (stack may be separate).
+
+Algorithm       Best TC       Average TC    Worst TC     Auxiliary SC
+Bubble*         O(N)          O(N^2)        O(N^2)       O(1)
+Selection       O(N^2)        O(N^2)        O(N^2)       O(1)
+Insertion       O(N)          O(N^2)        O(N^2)       O(1)
+Merge           O(N log N)    O(N log N)    O(N log N)   O(N)
+Quick           O(N log N)    O(N log N)    O(N^2)       O(log N) avg
+Heap            O(N log N)**  O(N log N)    O(N log N)   O(1)
+Counting        O(N+K)        O(N+K)        O(N+K)       O(N+K)
+Radix           O(D*(N+K))    O(D*(N+K))    O(D*(N+K))   O(N+K)
+
+* Bubble sort with early-exit flag; otherwise best O(N^2).
+** Standard heapsort on distinct keys; some inputs/implementations
+   can have a better best case.
+Quick sort recursive stack worst case --> O(N).
+Counting sort K = key range; Radix K = base, D = number of digits.
+Counting/Radix entries assume stable counting-based implementations.
+Average quicksort assumes random pivot or random input.
+
+Algorithm       Stable?      Main idea
+Bubble          Yes          Swap adjacent out-of-order elements
+Selection       No           Select minimum for each position
+Insertion       Yes          Insert into sorted prefix
+Merge           Yes          Divide, sort halves, merge
+Quick           No           Partition around pivot
+Heap            No           Build heap, repeatedly extract maximum
+Counting        Yes*         Count occurrences and place by counts
+Radix           Yes*         Sort digits using stable passes
+
+Stability refers to standard implementations; variants can differ.
+Selection comparisons --> N*(N-1)/2; swaps at most N-1.
+Bubble worst comparisons --> N*(N-1)/2.
+Insertion best --> Already sorted; worst --> Reverse sorted.
+Merge Sort --> T(N)=2T(N/2)+O(N).
+Quick Sort --> Balanced partitions O(N log N); extreme O(N^2).
+Comparison sorting worst-case lower bound --> Omega(N log N).
+
+# 7. Strings ---------------------------------------------------------
+
+C string --> Character array terminated by '\0'.
+strlen(s) --> Length excluding '\0'; O(N) time.
+sizeof(array) --> Allocated array bytes, not necessarily string length.
+strcmp --> Compare strings; strcpy --> Copy (ensure destination capacity).
+
+Problem                                TC             SC
+Length / character count               O(N)           O(1)
+Reverse mutable string                 O(N)           O(1)
+Palindrome (two pointers)              O(N)           O(1)
+Anagram (fixed alphabet counts)        O(N+M)         O(1)
+First unique character (fixed alphabet) O(N)          O(1)
+String to Integer (atoi)               O(N)           O(1)
+Naive substring search                 O(N*M)         O(1)
+KMP pattern matching                   O(N+M)         O(M)
+Longest unique substring (fixed alphabet) O(N)        O(1)
+Longest palindromic substring (expand) O(N^2)         O(1)
+
+For arbitrary alphabets, frequency maps require extra space.
+ASCII digit conversion --> digit = ch - '0';
+Build number --> num = num*10 + digit; check overflow.
+
+# 8. Linked List -----------------------------------------------------
+
+Linked List --> Nodes connected by pointers; not necessarily contiguous.
+Singly --> data + next
+Doubly --> prev + data + next
+Circular --> Last node links back to first.
+
+Operation (singly linked list)         TC        SC
+Access by index / search (worst)       O(N)      O(1)
+Insert/delete at head                  O(1)      O(1)
+Insert at tail with tail pointer       O(1)      O(1)
+Insert at tail without tail pointer    O(N)      O(1)
+Delete tail (singly)                   O(N)      O(1)
+Insert/delete after known predecessor  O(1)      O(1)
+Reverse iteratively                   O(N)      O(1)
+Reverse recursively                   O(N)      O(N)
+Find middle (slow/fast pointers)       O(N)      O(1)
+Detect cycle (Floyd)                   O(N)      O(1)
+Merge two sorted lists (reuse nodes)   O(N+M)    O(1)
+Remove Nth node from end               O(N)      O(1)
+List storage --> O(N).
+Doubly linked list can delete a known node in O(1).
+
+# 9. Stack -----------------------------------------------------------
+
+Stack --> LIFO (Last In First Out)
+Push --> Insert; Pop --> Remove; Peek --> Top element.
+Initially top=-1; empty top==-1; full top==capacity-1.
+Size --> top+1.
+Overflow --> Push on full stack; Underflow --> Pop on empty stack.
+
+Fixed array stack operations:
+Push / Pop / Peek / isEmpty / isFull / Size --> TC O(1), SC O(1)
+Search / Display --> TC O(N) worst, SC O(1)
+Storage --> O(capacity).
+
+Infix --> A+B; Prefix --> +AB; Postfix --> AB+
+Mathematical precedence --> () > ^ > (*, /, %) > (+, -)
+Exponentiation --> Right associative; other listed operators --> Left.
+In C, ^ means XOR, not exponentiation.
+Postfix evaluation --> Left to right; pop b then a, compute a op b.
+Prefix evaluation --> Right to left; pop a then b, compute a op b.
+
+Problem                               TC        SC
+Balanced parentheses                  O(N)      O(N)
+Infix to postfix/prefix                O(N)      O(N)
+Postfix/prefix evaluation              O(N)      O(N)
+Next greater/smaller element           O(N)      O(N)
+Stock span / Daily temperatures       O(N)      O(N)
+Largest rectangle in histogram         O(N)      O(N)
+Min Stack operations                   O(1)      O(1) per operation
+Min Stack total storage                O(N)
+Monotonic stack --> Maintains increasing/decreasing order.
+Each element is pushed and popped at most once in typical algorithms.
+
+# 10. Queue ----------------------------------------------------------
+
+Queue --> FIFO (First In First Out)
+Enqueue at rear; Dequeue at front; Peek returns front.
+Linear queue --> May suffer false overflow.
+Circular queue --> Reuses freed positions using modulo.
+Deque --> Insert/delete at both ends.
+Priority queue --> Removal by priority, not necessarily arrival order.
+
+Circular queue with front=rear=-1 when empty:
+Full --> (rear+1)%capacity == front
+Advance index --> (index+1)%capacity
+Reset both indices to -1 after deleting final element.
+
+Queue / circular queue / deque end operations --> TC O(1), SC O(1)
+Queue using two stacks --> Enqueue O(1), dequeue amortized O(1),
+                           worst dequeue O(N), total storage O(N).
+Sliding window maximum using deque --> TC O(N), SC O(K).
+BFS uses queue; DFS uses stack or recursion.
+
+# 11. Recursion and Backtracking -------------------------------------
+
+Recursion --> Function calls itself until a base condition is met.
+Base Case --> Stops recursion.
+Recursive Case --> Reduces the problem toward base case.
+Call stack follows LIFO.
+Tail recursion --> Recursive call is the final operation.
+C does not guarantee tail-call optimization.
+Backtracking --> Choose, explore, undo choice.
+
+Problem                               TC             SC
+Print 1 to N / N to 1                 O(N)           O(N)
+Factorial / sum of N numbers          O(N)           O(N)
+Sum of digits                         O(log N)       O(log N)
+Naive Fibonacci                       O(2^N) upper   O(N)
+Fibonacci with memoization            O(N)           O(N)
+Fibonacci iterative                   O(N)           O(1)
+Power by repeated squaring            O(log N)       O(log N) recursive
+Tower of Hanoi                        O(2^N)         O(N)
+Generate subsets (copy results)       O(N*2^N)       O(N)*
+Generate permutations (copy results)  O(N*N!)        O(N)*
+N-Queens (row-wise search)             O(N!) search   O(N) optimized*
+* Excludes stored output; N-Queens bound assumes constant-time checks,
+  and counts search nodes, not copying boards.
+Tower of Hanoi minimum moves --> 2^N - 1.
+
+# 12. Common Problem-Solving Techniques ------------------------------
+
+Brute Force --> Try all possibilities.
+Two Pointers --> Use two indices to avoid repeated work.
+Sliding Window --> Maintain a contiguous range.
+Prefix Sum --> prefix[i+1] = prefix[i] + arr[i], prefix[0]=0.
+Range sum [L,R] --> prefix[R+1] - prefix[L].
+Suffix Sum --> Cumulative sum from right to left.
+Hashing --> Store key-value pairs or frequencies.
+Divide and Conquer --> Divide, solve subproblems, combine.
+Greedy --> Choose locally optimal option; requires correctness proof.
+Dynamic Programming --> Reuse solutions to overlapping subproblems.
+
+Technique / problem                    TC         SC
+Fixed window maximum sum               O(N)       O(1)
+Prefix sum preprocessing               O(N)       O(N)
+Prefix sum range query                 O(1)       O(1)
+Subarray sum equals K (hash+prefix)     O(N) avg   O(N)
+Hash table insert/search/delete        O(1) avg   O(1)*
+Hash table worst case (chaining)        O(N)       O(1)*
+* Per operation excluding table storage and occasional resizing.
+Hash table storage --> O(N) under typical load-factor assumptions.
+
+# 13. Trees and Binary Search Trees ----------------------------------
+
+Tree --> Hierarchical acyclic connected structure.
+Root, Parent, Child, Leaf, Depth, Height, Subtree.
+Binary Tree --> At most two children per node.
+BST --> Left keys smaller, right keys larger (unique-key convention).
+Balanced BST --> Height O(log N).
+
+Preorder  --> Root, Left, Right
+Inorder   --> Left, Root, Right (sorted order for BST)
+Postorder --> Left, Right, Root
+Level order --> BFS using queue
+
+Problem                               TC           SC
+DFS traversals (recursive)            O(N)         O(H)
+Level order traversal                 O(N)         O(W)
+Height / count nodes                  O(N)         O(H)
+Diameter (single DFS)                 O(N)         O(H)
+LCA in general binary tree            O(N)         O(H)
+BST search/insert/delete              O(H)         O(H) recursive
+Balanced BST operations               O(log N)     O(log N) recursive
+Skewed BST operations                 O(N)         O(N) recursive
+W = maximum tree width; H = height measured in nodes here.
+Iterative BST search uses O(1) auxiliary space.
+
+# 14. Heap and Priority Queue ----------------------------------------
+
+Heap --> Complete binary tree with heap-order property.
+Min Heap --> Parent <= children; Max Heap --> Parent >= children.
+Array representation (0-based):
+Parent = (i-1)/2 for i>0; Left = 2*i+1; Right = 2*i+2.
+
+Peek min/max --> O(1)
+Insert / extract root --> O(log N) worst
+Build heap bottom-up --> O(N)
+Search arbitrary value --> O(N)
+Heap storage --> O(N); iterative sift operations use O(1) extra space.
+Kth largest using min heap of K elements --> O(N log K), O(K)
+For K=1 use O(N) time; general bound O(N log(K+1)).
+
+# 15. Graphs ---------------------------------------------------------
+
+Graph --> Vertices + Edges; directed/undirected; weighted/unweighted.
+Adjacency matrix storage --> O(V^2)
+Adjacency list storage --> O(V+E)
+
+Algorithm (adjacency list unless noted)    TC               SC
+BFS / DFS                                  O(V+E)           O(V)
+Unweighted shortest path (BFS)             O(V+E)           O(V)
+Topological sort (DAG)                     O(V+E)           O(V)
+Cycle detection                            O(V+E)           O(V)
+Dijkstra (binary heap, lazy entries)       O((V+E)log(V+E)) O(V+E)
+Bellman-Ford                               O(V*E)           O(V)
+Floyd-Warshall                             O(V^3)           O(V^2)*
+Kruskal (sort + DSU)                       O(E log E)       O(V)**
+Prim (indexed binary heap)                 O((V+E)log V)    O(V)
+* Distance matrix included; in-place update needs O(1) extra.
+** Excludes edge storage; assumes in-place sort with stack counted
+   separately (e.g. heapsort O(1)).
+Dijkstra requires non-negative edge weights.
+Bellman-Ford handles negative edges and detects reachable negative cycles.
+Topological order exists only for directed acyclic graphs (DAGs).
+MST --> Minimum spanning tree of connected undirected weighted graph.
+DSU (path compression + union by rank/size) --> amortized O(alpha(V))
+per operation, O(V) storage; alpha is inverse Ackermann function.
+
+# 16. Dynamic Programming --------------------------------------------
+
+DP --> Overlapping subproblems + optimal substructure (when applicable).
+Memoization --> Top-down recursion with cache.
+Tabulation --> Bottom-up iterative table.
+TC often --> Number of states * work per state.
+
+Problem                               TC           SC
+Climbing stairs                       O(N)         O(1)
+House robber                          O(N)         O(1)
+0/1 Knapsack (capacity W)              O(N*W)       O(W)
+Coin change (amount A, N coin types)   O(N*A)       O(A)
+Longest common subsequence            O(N*M)       O(N*M)
+Edit distance                         O(N*M)       O(N*M)
+LIS (binary search tails)             O(N log N)   O(N)
+Unique paths (grid N x M)              O(N*M)       O(M)
+Knapsack and coin change bounds are pseudo-polynomial in numeric capacity.
+LCS/edit distance can use rolling rows when only length/distance is needed.
+
+# 17. Mathematics and Bit Manipulation -------------------------------
+
+Even/Odd --> n%2 or (n&1) for nonnegative integers.
+XOR --> x^x=0, x^0=x.
+Power of two --> n>0 && (n & (n-1))==0.
+Use unsigned values for bit-shift techniques where appropriate.
+
+Problem                               TC           SC
+Prime check up to sqrt(N)             O(sqrt N)    O(1)
+Sieve of Eratosthenes                 O(N log log N) O(N)
+GCD (Euclidean, iterative)            O(log min(a,b)) O(1)
+LCM via GCD                           O(log min(a,b)) O(1)
+Reverse digits / digit sum            O(log N)     O(1)
+Count set bits (Kernighan)             O(K)         O(1)
+Fast exponentiation iterative         O(log exponent) O(1)
+GCD assumes positive inputs; LCM = (a/gcd(a,b))*b, check overflow.
+Complexities assume constant-time fixed-width arithmetic.
+
+# 18. Patterns and Matrices ------------------------------------------
+
+Print N x N square --> TC O(N^2), SC O(1)
+Print triangle of N rows --> TC O(N^2), SC O(1)
+Matrix traversal N x M --> TC O(N*M), SC O(1)
+Square transpose in place --> TC O(N^2), SC O(1)
+Rotate square matrix 90 degrees --> TC O(N^2), SC O(1)
+Spiral traversal --> TC O(N*M), SC O(1) excluding output.
+Multiply N x K and K x M matrices --> TC O(N*K*M), SC O(1)
+excluding result matrix.
+
+# 19. Quick Revision - Which Technique to Use? ------------------------
+
+Sorted data / monotonic answer condition --> Binary Search
+Pair in sorted array --> Two Pointers
+Contiguous subarray / substring --> Sliding Window or Prefix Sum
+Frequency / duplicates --> Hashing
+Matching brackets / next greater --> Stack / Monotonic Stack
+Shortest path in unweighted graph --> BFS
+Explore connected components --> DFS / BFS
+Top K / repeated min or max --> Heap
+All combinations / permutations --> Backtracking
+Overlapping subproblems --> DP
+Intervals --> Sorting + Greedy (when valid)
+Prefix dictionary / autocomplete --> Trie
+Range sum with updates --> Fenwick Tree / Segment Tree
+Connectivity under unions --> DSU
+
+Trie insert/search/prefix lookup --> O(L) time, L = word length.
+Trie storage --> O(total inserted characters) for fixed alphabet.
+Fenwick tree --> Build O(N) optimized; update/query O(log N); O(N) storage.
+Segment tree --> Build O(N); point update/range query O(log N); O(N) storage.
+
+# 20. Important Interview Checklist ----------------------------------
+
+[ ] Understand constraints and edge cases.
+[ ] Explain brute force before optimization.
+[ ] Identify suitable data structure and algorithm.
+[ ] Dry run with a small example.
+[ ] Check empty input, single element, duplicates, negative values.
+[ ] Check integer overflow, array bounds and pointer validity.
+[ ] Explain time and auxiliary space complexity.
+[ ] Test normal cases and worst-case inputs.
+
+Complexity depends on the chosen algorithm, implementation and input.
+Do not memorize a single TC/SC for a problem without knowing its approach.
+
+======================================================================
+END OF DSA MASTER REVISION NOTES
+======================================================================
