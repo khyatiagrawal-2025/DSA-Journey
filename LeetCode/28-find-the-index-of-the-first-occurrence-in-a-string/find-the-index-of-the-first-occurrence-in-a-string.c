@@ -1,5 +1,3 @@
-#include <string.h>
-
 int strStr(char* haystack, char* needle) {
 
     int n = strlen(haystack);
