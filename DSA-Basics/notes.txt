@@ -1,11 +1,502 @@
-Time Complexity -->
 
-TC --> Best Case --> O(1)
-TC --> Average Case --> O(N)
-TC --> Worst Case --> O(N)
+STACK
+==================================================
 
-O(N) > O(logN)
+Definition:
+A Stack is a linear data structure which follows
+the LIFO (Last In First Out) principle.
 
-binary search mein divide and conqure theorem use hota hai !!
+The element inserted last will be removed first.
 
-O(log2N)
+Real-Life Examples:
+- Stack of plates
+- Stack of books
+- Undo and Redo operations
+
+
+1. LIFO PRINCIPLE
+--------------------------------------------------
+
+LIFO --> Last In First Out
+
+       +------+
+TOP -> |  40  |
+       +------+
+       |  30  |
+       +------+
+       |  20  |
+       +------+
+       |  10  |
+       +------+
+
+Insertion and deletion both take place at the
+same end, known as TOP.
+
+40 will be removed first.
+
+
+2. BASIC TERMINOLOGIES
+--------------------------------------------------
+
+TOP:
+An index or pointer that represents the topmost
+element of the stack.
+
+Initially, top = -1.
+
+Stack Overflow:
+When we try to insert an element into a full stack.
+
+Stack Underflow:
+When we try to remove an element from an empty stack.
+
+
+3. BASIC OPERATIONS
+--------------------------------------------------
+
+push(x)   --> Insert an element.
+pop()     --> Remove the topmost element.
+peek()    --> Return the topmost element.
+isEmpty() --> Check whether the stack is empty.
+isFull()  --> Check whether the stack is full.
+size()    --> Return the number of elements.
+display() --> Display all elements.
+
+
+4. STACK IMPLEMENTATION USING ARRAY
+--------------------------------------------------
+
+#include <stdio.h>
+#include <stdbool.h>
+
+#define SIZE 100
+
+int arr[SIZE];
+int top = -1;
+
+
+5. PUSH OPERATION (INSERTION)
+--------------------------------------------------
+
+void push(int x) {
+    if (top == SIZE - 1) {
+        printf("Stack Overflow\n");
+        return;
+    }
+
+    top++;
+    arr[top] = x;
+}
+
+Time Complexity --> O(1)
+
+
+6. POP OPERATION (DELETION)
+--------------------------------------------------
+
+int pop() {
+    if (top == -1) {
+        printf("Stack Underflow\n");
+        return -1;
+    }
+
+    int val = arr[top];
+    top--;
+
+    return val;
+}
+
+Time Complexity --> O(1)
+
+
+7. PEEK OPERATION
+--------------------------------------------------
+
+Returns the topmost element without removing it.
+
+int peek() {
+    if (top == -1) {
+        printf("Stack is Empty\n");
+        return -1;
+    }
+
+    return arr[top];
+}
+
+Time Complexity --> O(1)
+
+Note:
+In pop() and peek(), -1 is used as an error value.
+Check isEmpty() if -1 can also be a valid element.
+
+
+8. isEmpty() OPERATION
+--------------------------------------------------
+
+bool isEmpty() {
+    return top == -1;
+}
+
+Time Complexity --> O(1)
+
+
+9. isFull() OPERATION
+--------------------------------------------------
+
+bool isFull() {
+    return top == SIZE - 1;
+}
+
+Time Complexity --> O(1)
+
+
+10. SIZE OPERATION
+--------------------------------------------------
+
+int size() {
+    return top + 1;
+}
+
+Time Complexity --> O(1)
+
+
+11. DISPLAY OPERATION
+--------------------------------------------------
+
+void display() {
+    for (int i = top; i >= 0; i--) {
+        printf("%d ", arr[i]);
+    }
+
+    printf("\n");
+}
+
+Time Complexity --> O(N)
+
+
+12. MAIN FUNCTION
+--------------------------------------------------
+
+int main() {
+    push(10);
+    push(20);
+    push(30);
+
+    display();
+
+    printf("Deleted: %d\n", pop());
+    printf("Top: %d\n", peek());
+    printf("Size: %d\n", size());
+
+    display();
+
+    return 0;
+}
+
+Output:
+
+30 20 10
+Deleted: 30
+Top: 20
+Size: 2
+20 10
+
+
+13. DRY RUN
+--------------------------------------------------
+
+Initially:
+
+Stack = []
+top = -1
+
+push(10):
+
+Stack = [10]
+top = 0
+
+push(20):
+
+Stack = [10, 20]
+top = 1
+
+push(30):
+
+Stack = [10, 20, 30]
+top = 2
+
+pop():
+
+Stack = [10, 20]
+top = 1
+Removed Element = 30
+
+peek():
+
+Returns 20
+
+size():
+
+top + 1 = 1 + 1 = 2
+
+
+14. TIME COMPLEXITY
+--------------------------------------------------
+
+Operation       Best Case   Average Case  Worst Case
+----------------------------------------------------
+Push              O(1)          O(1)         O(1)
+Pop               O(1)          O(1)         O(1)
+Peek              O(1)          O(1)         O(1)
+isEmpty           O(1)          O(1)         O(1)
+isFull            O(1)          O(1)         O(1)
+Size              O(1)          O(1)         O(1)
+Searching         O(1)          O(N)         O(N)
+Display           O(N)          O(N)         O(N)
+
+Space Complexity --> O(C)
+
+Where:
+N = Number of elements in the stack.
+C = Maximum capacity of the stack.
+
+These complexities are for a fixed-size array
+implementation.
+
+
+15. TYPES OF STACK IMPLEMENTATION
+--------------------------------------------------
+
+a) Stack using Array:
+   - Fixed capacity.
+   - Uses an index called top.
+   - Simple implementation.
+
+b) Stack using Linked List:
+   - Dynamic size.
+   - Uses pointers.
+   - Can grow until available memory is exhausted.
+
+c) Stack using Queues:
+   - Stack operations are implemented using
+     one or more queues.
+
+
+16. MONOTONIC STACK
+--------------------------------------------------
+
+A Monotonic Stack is a stack that maintains its
+elements in increasing or decreasing order.
+
+Types:
+
+a) Monotonic Increasing Stack:
+
+   Bottom --> [10, 20, 30, 40] <-- Top
+
+b) Monotonic Decreasing Stack:
+
+   Bottom --> [40, 30, 20, 10] <-- Top
+
+Depending on the problem, equal elements may
+also be allowed.
+
+Applications:
+
+- Next Greater Element (NGE)
+- Next Smaller Element (NSE)
+- Previous Greater Element (PGE)
+- Previous Smaller Element (PSE)
+- Daily Temperatures
+- Stock Span Problem
+- Largest Rectangle in Histogram
+
+Typical Time Complexity --> O(N)
+Space Complexity --> O(N)
+
+Why O(N)?
+
+Because each element is pushed at most once
+and popped at most once.
+
+
+17. EXPRESSION NOTATIONS
+--------------------------------------------------
+
+Infix:
+Operator is placed between operands.
+
+Example: A + B
+
+Prefix:
+Operator is placed before operands.
+
+Example: + A B
+
+Postfix:
+Operator is placed after operands.
+
+Example: A B +
+
+Example:
+
+Infix   --> (A + B) * C
+Prefix  --> * + A B C
+Postfix --> A B + C *
+
+Stack is used for expression conversion
+and expression evaluation.
+
+
+18. STACK AND RECURSION
+--------------------------------------------------
+
+Recursion internally uses the call stack.
+
+Whenever a function is called, a new stack frame
+is created.
+
+When the function returns, its stack frame
+is removed.
+
+Example:
+
+factorial(3)
+    factorial(2)
+        factorial(1)
+
+Returning Order:
+
+factorial(1)
+factorial(2)
+factorial(3)
+
+This follows the LIFO principle.
+
+Excessive recursion depth may cause
+call stack overflow.
+
+
+19. STACK VS QUEUE
+--------------------------------------------------
+
+Stack:
+- LIFO (Last In First Out)
+- Insertion and deletion at the same end.
+- Uses TOP.
+- push() and pop().
+- Used in DFS.
+
+Queue:
+- FIFO (First In First Out)
+- Insertion at rear and deletion at front.
+- Uses FRONT and REAR.
+- enqueue() and dequeue().
+- Used in BFS.
+
+
+20. ADVANTAGES
+--------------------------------------------------
+
+- Easy to implement.
+- Insertion and deletion take O(1) time.
+- Useful for reversing data.
+- Helps in recursion and backtracking.
+- Efficient for expression evaluation.
+
+
+21. DISADVANTAGES
+--------------------------------------------------
+
+- Fixed capacity in static array implementation.
+- Only the topmost element is directly accessible
+  through standard stack operations.
+- Searching takes O(N) time in the worst case.
+- Stack overflow and underflow may occur.
+
+
+22. APPLICATIONS OF STACK
+--------------------------------------------------
+
+- Function Calls
+- Recursion
+- Undo and Redo Operations
+- Browser Back and Forward Navigation
+- Balanced Parentheses
+- Expression Evaluation
+- Infix to Postfix Conversion
+- Infix to Prefix Conversion
+- Depth First Search (DFS)
+- Backtracking
+- String Reversal
+- Next Greater Element
+
+
+23. IMPORTANT POINTS TO REMEMBER
+--------------------------------------------------
+
+- Stack follows LIFO.
+- Initially, top = -1.
+- Empty Condition --> top == -1
+- Full Condition --> top == SIZE - 1
+- Number of Elements --> top + 1
+- Push --> Increment top, then insert.
+- Pop --> Retrieve element, then decrement top.
+- Peek does not remove any element.
+- Always check overflow before push().
+- Always check underflow before pop().
+- Recursion internally uses the call stack.
+- DFS uses Stack or Recursion.
+- BFS uses Queue.
+
+
+24. PRACTICE QUESTIONS
+--------------------------------------------------
+
+[ ] Implement Stack using Array
+[ ] Implement Stack using Linked List
+[ ] Reverse a String using Stack
+[ ] Balanced Parentheses
+[ ] Reverse a Stack using Recursion
+[ ] Sort a Stack using Recursion
+[ ] Insert an Element at Bottom of Stack
+[ ] Next Greater Element
+[ ] Next Smaller Element
+[ ] Stock Span Problem
+[ ] Infix to Postfix Conversion
+[ ] Infix to Prefix Conversion
+[ ] Postfix Expression Evaluation
+[ ] Implement Two Stacks in One Array
+[ ] Largest Rectangle in Histogram
+
+
+25. LEETCODE PRACTICE QUESTIONS
+--------------------------------------------------
+
+Easy:
+
+20. Valid Parentheses
+225. Implement Stack using Queues
+232. Implement Queue using Stacks
+496. Next Greater Element I
+682. Baseball Game
+1047. Remove All Adjacent Duplicates in String
+
+Medium:
+
+155. Min Stack
+150. Evaluate Reverse Polish Notation
+394. Decode String
+503. Next Greater Element II
+739. Daily Temperatures
+901. Online Stock Span
+735. Asteroid Collision
+71. Simplify Path
+
+Hard:
+
+84. Largest Rectangle in Histogram
+85. Maximal Rectangle
+42. Trapping Rain Water
+
+==================================================
