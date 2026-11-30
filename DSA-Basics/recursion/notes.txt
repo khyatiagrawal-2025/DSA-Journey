@@ -1,3 +1,268 @@
-Recursion :- A programming technique or function which is calling itself again and again
-             until specific condition (base condition) met.
 
+RECURSION
+==================================================
+
+Definition:
+Recursion is a programming technique in which a
+function calls itself repeatedly until a specific
+condition (base condition) is met.
+
+
+1. MAIN COMPONENTS OF RECURSION
+--------------------------------------------------
+
+a) Base Condition:
+   The condition at which the recursive function
+   stops calling itself.
+
+b) Recursive Call:
+   The statement where a function calls itself
+   with a smaller or simpler problem.
+
+Without a proper base condition, recursion may
+continue until stack overflow occurs.
+
+
+2. BASIC SYNTAX
+--------------------------------------------------
+
+void function(int n) {
+    if (n == 0) {
+        return;
+    }
+
+    function(n - 1);
+}
+
+
+3. HOW RECURSION WORKS
+--------------------------------------------------
+
+Recursion uses the call stack.
+
+- Every function call creates a new stack frame.
+- Each frame stores its local variables and parameters.
+- Function calls continue until the base condition.
+- After reaching the base condition, functions
+  return in reverse order (LIFO).
+
+LIFO: Last In First Out.
+
+
+4. EXAMPLE: PRINT N TO 1
+--------------------------------------------------
+
+void print(int n) {
+    if (n == 0) {
+        return;
+    }
+
+    printf("%d ", n);
+    print(n - 1);
+}
+
+Input: 5
+Output: 5 4 3 2 1
+
+
+5. EXAMPLE: PRINT 1 TO N
+--------------------------------------------------
+
+void print(int n) {
+    if (n == 0) {
+        return;
+    }
+
+    print(n - 1);
+    printf("%d ", n);
+}
+
+Input: 5
+Output: 1 2 3 4 5
+
+Note:
+The position of the recursive call affects the
+order of execution.
+
+
+6. FACTORIAL USING RECURSION
+--------------------------------------------------
+
+Formula:
+n! = n * (n - 1)!
+0! = 1
+
+int factorial(int n) {
+    if (n == 0 || n == 1) {
+        return 1;
+    }
+
+    return n * factorial(n - 1);
+}
+
+Dry Run:
+
+factorial(5)
+= 5 * factorial(4)
+= 5 * 4 * factorial(3)
+= 5 * 4 * 3 * factorial(2)
+= 5 * 4 * 3 * 2 * factorial(1)
+= 5 * 4 * 3 * 2 * 1
+= 120
+
+Time Complexity: O(n)
+Space Complexity: O(n)
+
+
+7. SUM OF FIRST N NATURAL NUMBERS
+--------------------------------------------------
+
+int sum(int n) {
+    if (n == 0) {
+        return 0;
+    }
+
+    return n + sum(n - 1);
+}
+
+Input: 5
+Output: 15
+
+Time Complexity: O(n)
+Space Complexity: O(n)
+
+
+8. FIBONACCI SERIES
+--------------------------------------------------
+
+Fibonacci Series:
+0, 1, 1, 2, 3, 5, 8, 13, ...
+
+Formula:
+fib(n) = fib(n - 1) + fib(n - 2)
+
+int fib(int n) {
+    if (n == 0 || n == 1) {
+        return n;
+    }
+
+    return fib(n - 1) + fib(n - 2);
+}
+
+Input: 6
+Output: 8
+
+Time Complexity: O(2^n) (upper bound)
+Space Complexity: O(n)
+
+
+9. TYPES OF RECURSION
+--------------------------------------------------
+
+a) Direct Recursion:
+   A function directly calls itself.
+
+b) Indirect Recursion:
+   A function calls another function which
+   eventually calls the first function again.
+
+c) Tail Recursion:
+   The recursive call is the last operation
+   performed by the function.
+
+d) Head Recursion:
+   The recursive call occurs before the main
+   processing of the function.
+
+e) Tree Recursion:
+   A function makes multiple recursive calls
+   during a single execution.
+
+   Example: Fibonacci Series.
+
+
+10. RECURSION VS ITERATION
+--------------------------------------------------
+
+Recursion:
+- Uses function calls.
+- Requires a base condition.
+- Uses the call stack.
+- May require additional memory.
+- Useful for trees and backtracking.
+
+Iteration:
+- Uses loops (for, while, do-while).
+- Requires a loop termination condition.
+- Usually requires less additional memory.
+- Avoids recursive function call overhead.
+
+
+11. ADVANTAGES
+--------------------------------------------------
+
+- Makes complex problems easier to understand.
+- Divides a problem into smaller subproblems.
+- Can reduce code length.
+- Useful for hierarchical data structures.
+
+
+12. DISADVANTAGES
+--------------------------------------------------
+
+- Requires additional stack memory.
+- Function calls introduce overhead.
+- Incorrect base conditions may cause stack overflow.
+- Repeated calculations can reduce efficiency.
+
+
+13. APPLICATIONS OF RECURSION
+--------------------------------------------------
+
+- Factorial
+- Fibonacci Series
+- Tower of Hanoi
+- Binary Search
+- Merge Sort
+- Quick Sort
+- Tree Traversal
+- Graph Traversal (DFS)
+- Backtracking
+- Permutations and Combinations
+- Sudoku Solver
+
+
+14. IMPORTANT POINTS TO REMEMBER
+--------------------------------------------------
+
+- Always define a valid base condition.
+- Every recursive call should move towards the
+  base condition.
+- Understand the call stack and returning phase.
+- Recursive calls follow the LIFO principle.
+- Space complexity depends on maximum recursion depth.
+- Not every recursive solution is efficient.
+- Memoization can avoid repeated calculations.
+
+
+15. PRACTICE QUESTIONS
+--------------------------------------------------
+
+[ ] Print numbers from N to 1
+[ ] Print numbers from 1 to N
+[ ] Factorial of a number
+[ ] Sum of first N natural numbers
+[ ] Fibonacci number
+[ ] Sum of digits
+[ ] Reverse a string
+[ ] Check palindrome
+[ ] Calculate power of a number
+[ ] Find GCD using recursion
+[ ] Binary Search using recursion
+[ ] Tower of Hanoi
+[ ] Generate all subsets
+[ ] Generate all permutations
+[ ] Merge Sort
+[ ] Quick Sort
+
+==================================================
