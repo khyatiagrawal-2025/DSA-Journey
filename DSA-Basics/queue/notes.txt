@@ -1,0 +1,480 @@
+
+QUEUE
+==================================================
+
+Definition:
+A Queue is a linear data structure that follows
+the FIFO (First In First Out) principle.
+
+The element inserted first will be removed first.
+
+Real-Life Examples:
+- People standing in a ticket counter line.
+- Printer waiting list.
+- Customers waiting at a billing counter.
+
+
+1. FIFO PRINCIPLE
+--------------------------------------------------
+
+FIFO: First In First Out
+
+          QUEUE
+    +----+----+----+----+
+    | 10 | 20 | 30 | 40 |
+    +----+----+----+----+
+       ^              ^
+     Front           Rear
+
+Insertion takes place at the Rear.
+Deletion takes place at the Front.
+
+If we remove an element, 10 will be removed first.
+If we insert 50, it will be added after 40.
+
+
+2. BASIC TERMINOLOGIES
+--------------------------------------------------
+
+a) Front:
+   Points to the first element of the queue.
+
+b) Rear:
+   Points to the last element of the queue.
+
+c) Queue Overflow:
+   Occurs when we try to insert an element into
+   a full queue.
+
+d) Queue Underflow:
+   Occurs when we try to remove an element from
+   an empty queue.
+
+
+3. BASIC OPERATIONS
+--------------------------------------------------
+
+enqueue(x) : Inserts an element at the rear.
+dequeue()  : Removes an element from the front.
+peek()     : Returns the front element.
+isEmpty()  : Checks whether the queue is empty.
+isFull()   : Checks whether the queue is full.
+size()     : Returns the number of elements.
+display()  : Displays all queue elements.
+
+
+4. QUEUE IMPLEMENTATION USING ARRAY
+--------------------------------------------------
+
+#include <stdio.h>
+#include <stdbool.h>
+
+#define SIZE 100
+
+int arr[SIZE];
+int front = -1;
+int rear = -1;
+
+
+5. isEmpty() OPERATION
+--------------------------------------------------
+
+Checks whether the queue is empty.
+
+bool isEmpty() {
+    return front == -1;
+}
+
+Time Complexity: O(1)
+
+
+6. isFull() OPERATION
+--------------------------------------------------
+
+Checks whether the linear queue has reached
+the last position of the array.
+
+bool isFull() {
+    return rear == SIZE - 1;
+}
+
+Time Complexity: O(1)
+
+
+7. ENQUEUE OPERATION (INSERTION)
+--------------------------------------------------
+
+void enqueue(int x) {
+    if (isFull()) {
+        printf("Queue Overflow\n");
+        return;
+    }
+
+    if (isEmpty()) {
+        front = 0;
+    }
+
+    rear++;
+    arr[rear] = x;
+}
+
+Time Complexity: O(1)
+
+
+8. DEQUEUE OPERATION (DELETION)
+--------------------------------------------------
+
+int dequeue() {
+    if (isEmpty()) {
+        printf("Queue Underflow\n");
+        return -1;
+    }
+
+    int val = arr[front];
+
+    if (front == rear) {
+        front = -1;
+        rear = -1;
+    }
+    else {
+        front++;
+    }
+
+    return val;
+}
+
+Time Complexity: O(1)
+
+Note:
+When the last element is removed, both front
+and rear are reset to -1.
+
+Here, -1 is used as an error value. If -1 is
+also stored in the queue, check isEmpty()
+before calling dequeue().
+
+
+9. PEEK OPERATION
+--------------------------------------------------
+
+Returns the front element without removing it.
+
+int peek() {
+    if (isEmpty()) {
+        printf("Queue is Empty\n");
+        return -1;
+    }
+
+    return arr[front];
+}
+
+Time Complexity: O(1)
+
+
+10. SIZE OPERATION
+--------------------------------------------------
+
+int size() {
+    if (isEmpty()) {
+        return 0;
+    }
+
+    return rear - front + 1;
+}
+
+Time Complexity: O(1)
+
+
+11. DISPLAY OPERATION
+--------------------------------------------------
+
+void display() {
+    if (isEmpty()) {
+        printf("Queue is Empty\n");
+        return;
+    }
+
+    for (int i = front; i <= rear; i++) {
+        printf("%d ", arr[i]);
+    }
+
+    printf("\n");
+}
+
+Time Complexity: O(n)
+
+
+12. MAIN FUNCTION
+--------------------------------------------------
+
+int main() {
+    enqueue(10);
+    enqueue(20);
+    enqueue(30);
+
+    display();
+
+    printf("Deleted: %d\n", dequeue());
+    printf("Front: %d\n", peek());
+    printf("Size: %d\n", size());
+
+    display();
+
+    return 0;
+}
+
+Output:
+
+10 20 30
+Deleted: 10
+Front: 20
+Size: 2
+20 30
+
+
+13. DRY RUN
+--------------------------------------------------
+
+Initially:
+
+Queue = []
+front = -1
+rear = -1
+
+enqueue(10):
+
+Queue = [10]
+front = 0
+rear = 0
+
+enqueue(20):
+
+Queue = [10, 20]
+front = 0
+rear = 1
+
+enqueue(30):
+
+Queue = [10, 20, 30]
+front = 0
+rear = 2
+
+dequeue():
+
+Queue = [20, 30]
+front = 1
+rear = 2
+
+peek():
+
+Returns 20
+
+size():
+
+rear - front + 1
+= 2 - 1 + 1
+= 2
+
+
+14. TYPES OF QUEUE
+--------------------------------------------------
+
+a) Linear Queue:
+
+   Insertion takes place at the rear and deletion
+   takes place at the front.
+
+   Front --> [10][20][30] <-- Rear
+
+
+b) Circular Queue:
+
+   The last position of the queue is logically
+   connected to the first position.
+
+   It allows reuse of previously empty positions.
+
+   Formula:
+
+   rear = (rear + 1) % SIZE;
+   front = (front + 1) % SIZE;
+
+   Full Condition:
+
+   (rear + 1) % SIZE == front
+
+   Empty Condition:
+
+   front == -1
+
+
+c) Priority Queue:
+
+   Elements are removed according to their
+   priority rather than only their insertion order.
+
+   Example: CPU process scheduling.
+
+
+d) Double Ended Queue (Deque):
+
+   Insertion and deletion can take place
+   from both ends of the queue.
+
+   Types:
+
+   - Input Restricted Deque:
+     Insertion at one end and deletion at both ends.
+
+   - Output Restricted Deque:
+     Insertion at both ends and deletion at one end.
+
+
+15. LIMITATION OF LINEAR QUEUE
+--------------------------------------------------
+
+Consider a queue of size 5:
+
+Index:   0    1    2    3    4
+       +----+----+----+----+----+
+       | 10 | 20 | 30 | 40 | 50 |
+       +----+----+----+----+----+
+
+After deleting the first two elements:
+
+       +----+----+----+----+----+
+       |    |    | 30 | 40 | 50 |
+       +----+----+----+----+----+
+                   ^         ^
+                 Front      Rear
+
+Even though two positions are empty, we cannot
+insert another element because rear == SIZE - 1.
+
+This condition is known as False Overflow.
+
+Solution: Circular Queue.
+
+
+16. STACK VS QUEUE
+--------------------------------------------------
+
+Stack:
+- Follows LIFO (Last In First Out).
+- Insertion and deletion occur at the same end.
+- Uses a TOP pointer/index.
+- Operations: push(), pop(), peek().
+- Example: Stack of plates.
+
+Queue:
+- Follows FIFO (First In First Out).
+- Insertion occurs at the rear.
+- Deletion occurs at the front.
+- Uses FRONT and REAR pointers/indices.
+- Operations: enqueue(), dequeue(), peek().
+- Example: Ticket counter line.
+
+
+17. TIME COMPLEXITY
+--------------------------------------------------
+
+Operation              Time Complexity
+--------------------------------------
+Enqueue                     O(1)
+Dequeue                     O(1)
+Peek                        O(1)
+isEmpty                     O(1)
+isFull                      O(1)
+Size                        O(1)
+Display                     O(n)
+Searching                   O(n)
+
+Space Complexity: O(N)
+
+Where N is the capacity of the array.
+
+
+18. ADVANTAGES
+--------------------------------------------------
+
+- Maintains the order of incoming elements.
+- Efficient insertion and deletion.
+- Useful for managing waiting tasks.
+- Helps in scheduling and resource sharing.
+
+
+19. DISADVANTAGES
+--------------------------------------------------
+
+- Array implementation has a fixed capacity.
+- Linear queue may waste memory positions.
+- Does not support efficient random access
+  through the standard queue operations.
+- Searching takes O(n) time.
+
+
+20. APPLICATIONS OF QUEUE
+--------------------------------------------------
+
+- CPU Scheduling
+- Printer Scheduling
+- Breadth First Search (BFS)
+- Level Order Traversal of Binary Tree
+- Network Packet Management
+- Message Queues
+- Request Handling in Web Servers
+- Input/Output Buffering
+- Customer Service Systems
+
+
+21. IMPORTANT POINTS TO REMEMBER
+--------------------------------------------------
+
+- Queue follows the FIFO principle.
+- Initially, front = rear = -1.
+- Insertion takes place at the rear.
+- Deletion takes place at the front.
+- Always check overflow before insertion.
+- Always check underflow before deletion.
+- Reset front and rear after deleting the
+  last element.
+- Circular queue solves the false overflow problem.
+- Queue can be implemented using arrays,
+  linked lists and even two stacks.
+- BFS uses Queue, while DFS commonly uses Stack
+  or Recursion.
+
+
+22. PRACTICE QUESTIONS
+--------------------------------------------------
+
+[ ] Implement Queue using Array
+[ ] Implement Queue using Linked List
+[ ] Implement Circular Queue
+[ ] Implement Deque
+[ ] Implement Priority Queue
+[ ] Reverse a Queue
+[ ] Reverse first K elements of a Queue
+[ ] Implement Queue using two Stacks
+[ ] Implement Stack using Queues
+[ ] First non-repeating character in a stream
+[ ] Generate Binary Numbers from 1 to N
+[ ] Sliding Window Maximum
+[ ] Breadth First Search (BFS)
+[ ] Binary Tree Level Order Traversal
+
+
+23. LEETCODE PRACTICE QUESTIONS
+--------------------------------------------------
+
+232. Implement Queue using Stacks
+225. Implement Stack using Queues
+622. Design Circular Queue
+641. Design Circular Deque
+933. Number of Recent Calls
+2073. Time Needed to Buy Tickets
+1700. Number of Students Unable to Eat Lunch
+102. Binary Tree Level Order Traversal
+239. Sliding Window Maximum
+
+==================================================
