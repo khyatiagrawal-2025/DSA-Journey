@@ -1,6 +1,7 @@
 /**
  * Note: The returned array must be malloced, assume caller calls free().
  */
+ 
 #include <stdlib.h>
 
 int* plusOne(int* digits, int digitsSize, int* returnSize) {
