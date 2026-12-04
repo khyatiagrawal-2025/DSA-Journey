@@ -1,3 +1,4 @@
+#include<stdio.h>
 int searchInsert(int* nums, int numsSize, int target) {
     for(int i = 0; i<numsSize; i++){
         if(nums[i] == target){
@@ -9,5 +10,3 @@ int searchInsert(int* nums, int numsSize, int target) {
     }
     return numsSize;
 }
-
-
