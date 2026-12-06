@@ -30,3 +30,4 @@ char* addBinary(char* a, char* b) {
 
     return ans;
 }
+
