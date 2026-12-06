@@ -1,7 +1,7 @@
 char* addBinary(char* a, char* b) {
-    int i = strlen(a) - 1;
-    int j = strlen(b) - 1;
-    int carry = 0;
+    int i = strlen(a)-1;
+    int j = strlen(b)-1;
+    int carry=0;
 
     char* ans = malloc(strlen(a) + strlen(b) + 2);
     int k = 0;
@@ -30,4 +30,3 @@ char* addBinary(char* a, char* b) {
 
     return ans;
 }
-
