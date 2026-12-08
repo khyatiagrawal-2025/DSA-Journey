@@ -1,27 +1,31 @@
-#include <string.h>
-#include <stdbool.h>
-
 bool isValid(char* s) {
-    char stack[strlen(s)+1];
-    int top=-1;
-    for(int i=0; s[i]!='\0'; i++){
-        if(s[i]=='(' || s[i]=='[' || s[i]=='{'){
-            top++;
-            stack[top]=s[i];
+    char stack[10001];
+    int top = -1;
+
+    for(int i = 0; s[i] != '\0'; i++) {
+
+        char c = s[i];
+
+        if(c == '(' || c == '[' || c == '{') {
+            stack[++top] = c;
         }
-        else{
-            if(top==-1){
+        else {
+            if(top == -1)
                 return false;
-            }
-            if((s[i]==')' && stack[top]=='(') ||
-            (s[i]==']' && stack[top]=='[') ||
-            (s[i]=='}' && stack[top]=='{')){
-                top--;
-            }
-            else{
+
+            char x = stack[top--];
+
+            if(c == ')' && x != '(')
                 return false;
-            }
+
+            if(c == ']' && x != '[')
+                return false;
+
+            if(c == '}' && x != '{')
+                return false;
         }
     }
-    return top==-1;
+
+    return top == -1;
 }
+
