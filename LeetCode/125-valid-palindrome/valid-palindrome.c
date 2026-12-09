@@ -3,33 +3,28 @@
 #include <stdbool.h>
 
 bool isPalindrome(char* s) {
-    int n = strlen(s);
     int left = 0;
-    int right = n-1;
-    while(left<right){
+    int right = strlen(s)-1;
 
-        // Left se special characters skip karo
-        while(left < right && !isalnum(s[left]))
-        {
+    while(left < right) {
+
+        if(!isalnum(s[left])) {
             left++;
+            continue;
         }
 
-        // Right se special characters skip karo
-        while(left < right && !isalnum(s[right]))
-        {
+        if(!isalnum(s[right])) {
             right--;
+            continue;
         }
 
-        // Dono characters ko lowercase me compare karo
         if(tolower(s[left]) != tolower(s[right]))
-        {
             return false;
-        }
 
-        // Dono pointers ko aage badhao
         left++;
         right--;
-
     }
+
     return true;
 }
+
