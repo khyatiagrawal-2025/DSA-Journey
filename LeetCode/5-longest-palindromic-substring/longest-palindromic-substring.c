@@ -9,6 +9,7 @@ int expandAroundCenter(char* s, int left, int right) {
         left--;
         right++;
     }
+    
     return right - left - 1; // length of the palindromic substring
 
 }
