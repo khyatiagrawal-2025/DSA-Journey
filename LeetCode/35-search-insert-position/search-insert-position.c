@@ -24,6 +24,7 @@ int searchInsert(int* nums, int numsSize, int target) {
 
 /*
 TC -> O(N)
+
 int searchInsert(int* nums, int numsSize, int target) {
     for(int i=0;i<numsSize;i++){
         if(nums[i]>=target)
