@@ -6,7 +6,6 @@
  * };
  */
 
-
 struct ListNode* reverseKGroup(struct ListNode* head, int k) {
 
     struct ListNode dummy;
