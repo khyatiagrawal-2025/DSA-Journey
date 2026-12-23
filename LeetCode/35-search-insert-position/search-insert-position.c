@@ -23,6 +23,7 @@ int searchInsert(int* nums, int numsSize, int target) {
 }
 
 /*
+
 TC -> O(N)
 
 int searchInsert(int* nums, int numsSize, int target) {
@@ -32,4 +33,5 @@ int searchInsert(int* nums, int numsSize, int target) {
     }
     return numsSize;
 }
+
 */
