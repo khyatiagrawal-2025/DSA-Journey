@@ -1,4 +1,5 @@
 #include<stdio.h>
+
 int searchInsert(int* nums, int numsSize, int target) {
 
     int low = 0;
@@ -21,7 +22,6 @@ int searchInsert(int* nums, int numsSize, int target) {
     return low;
 }
 
-
 /*
 TC -> O(N)
 
@@ -33,4 +33,3 @@ int searchInsert(int* nums, int numsSize, int target) {
     return numsSize;
 }
 */
-
