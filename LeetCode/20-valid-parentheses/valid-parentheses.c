@@ -1,3 +1,5 @@
+#include<stdio.h>
+
 bool isValid(char* s) {
     char stack[10001];
     int top = -1;
