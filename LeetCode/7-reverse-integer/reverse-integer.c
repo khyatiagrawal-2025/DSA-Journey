@@ -1,4 +1,5 @@
 #include <limits.h>
+#include<stdio.h>
 int reverse(int x){
     int ans = 0;
     int ld;
@@ -15,4 +16,3 @@ int reverse(int x){
     }
     return ans;
 }
-
