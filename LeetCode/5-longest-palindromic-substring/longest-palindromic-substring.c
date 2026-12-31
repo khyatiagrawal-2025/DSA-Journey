@@ -25,13 +25,9 @@ char* longestPalindrome(char* s) {
     for (int i = 0; i < len; i++) {
 
         // Odd length palindrome (single character center)
-
         int len1 = expandAroundCenter(s, i, i);
-
         // Even length palindrome (between two characters center)
-
         int len2 = expandAroundCenter(s, i, i + 1);
-        
         int maxLen = (len1 > len2) ? len1 : len2;
         
         if (maxLen > (end - start)) {
